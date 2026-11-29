@@ -88,10 +88,8 @@ static void get_full_config_desc_block_from_header_cb(tuh_xfer_t *xfer) {
 
     }
     
-    // The value in the byte before is the get config value, assigned in
-    // get_full_config_desc_block_async(...)
-    uint8_t get_config_index = xfer->buffer[-(sizeof(void *(tuh_xfer_t)) + 1)]; 
-    void (*callback)(tuh_xfer_t) = xfer->buffer[-sizeof(void *(tuh_xfer_t))]; 
+    uint8_t get_config_index = *(xfer->buffer - sizeof(void *(tuh_xfer_t)) - 1);
+    void (*callback)(tuh_xfer_t) = *(xfer->buffer - sizeof(void *(tuh_xfer_t))); 
 
     uint8_t *full_config_buffer = (
         calloc(1, ((tusb_desc_configuration_t *) xfer->buffer)->wTotalLength)

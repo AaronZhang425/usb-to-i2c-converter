@@ -19,14 +19,6 @@
  * 
  */
 
-
-void default_handle_full_string_desc_cb(tuh_xfer_t *xfer) {
-    if (xfer->result != XFER_RESULT_SUCCESS) {
-        printf("Cannot get the full string descriptor");
-    }
-
-}
-
 // void handle_str_desc_header_cb(tuh_xfer_t *xfer) {
 //     uint8_t dev_addr = xfer->daddr;
 
