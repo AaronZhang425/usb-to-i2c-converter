@@ -4,6 +4,12 @@
 
 #include "usb_desc_util/string_desc.h"
 
+// The size of the string index is 1 byte
+#define STRING_INDEX_SIZE 1
+
+// The size of the lang id in a string is 2 bytes
+#define LANG_ID_SIZE 2
+
 /**
  * 
  * WARING: THE WHEN THE ADDRESS OF A POINTER IN THE STACK IS PASSED TO THE 
@@ -19,8 +25,63 @@
  * 
  */
 
-void get_full_string_desc_from_header(tuh_xfer_t *xfer) {
+static void get_full_string_desc_from_header(tuh_xfer_t *xfer) {
+    if (xfer->result != XFER_RESULT_SUCCESS) {
+        printf("Failled to get string descriptor header");
+        return;
+
+    }
+
+    uint8_t *string_header_buffer = xfer->buffer;
+
+    uint8_t *full_string_desc = calloc(1, xfer->buffer[0]);
+
+    if (!full_string_desc) {
+        printf("Cannot allocate memory for full string descriptor");
+        return;
+
+    }
+
+    void (*callback)(tuh_xfer_t) = (
+        string_header_buffer
+        - sizeof(void *(tuh_xfer_t))
+    );
+
+    if (!callback) {
+        printf("Callback must be non-null");
+        return;
+    }
+
+    uint8_t string_index = *(
+        string_header_buffer
+        - LANG_ID_SIZE
+        - STRING_INDEX_SIZE
+        - sizeof(void *(tuh_xfer_t))
+    );
+
+    uint16_t lang_id = *(
+        string_header_buffer
+        - STRING_INDEX_SIZE
+        - sizeof(void *(tuh_xfer_t))
+    );
+
+
     uint8_t dev_addr = xfer->daddr;
+
+    if (
+        !tuh_descriptor_get_string(
+            dev_addr,
+            string_index,
+            lang_id,
+            full_string_desc,
+            string_header_buffer[0],
+            callback,
+            (uintptr_t) full_string_desc
+        )
+    ) {
+        printf("Could not get full string descriptor");
+
+    }
 
     free(xfer->user_data);
 
