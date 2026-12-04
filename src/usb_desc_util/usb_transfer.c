@@ -31,6 +31,29 @@ int control_transfer(
     request_setup->bmRequestType_bit.type = TUSB_REQ_TYPE_STANDARD;
     request_setup->bmRequestType_bit.recipient = TUSB_DIR_IN;
 
+    request_setup->bRequest = bRequest;
+    request_setup->wValue = wValue;
+    request_setup->wIndex = wIndex;
+    request_setup->wLength = length;
+
+    tuh_xfer_t *xfer_request = (
+        buffer_and_metadata + sizeof(tusb_control_request_t)
+    ); 
+
+    xfer_request->daddr = dev_addr;
+    xfer_request->ep_addr = 0;
+    xfer_request->setup = request_setup;
+    xfer_request->buffer = (
+        buffer_and_metadata
+        + sizeof(tusb_control_request_t)
+        + sizeof(tuh_xfer_t)
+    );
+
+    xfer_request->complete_cb = callback;
+    xfer_request->user_data = buffer_and_metadata;
+
+    tuh_control_xfer(xfer_request);
+
     return 0;
 
 }
