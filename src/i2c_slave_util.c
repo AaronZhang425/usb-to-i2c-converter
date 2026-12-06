@@ -112,41 +112,9 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
                 &i2c_buffer[used_buffer_size],
                 DEFAULT_BUFFER_SIZE - used_buffer_size
             );
-            
-            // buffer[0] = NEW_USB_ADDR;
-            // used_buffer_size = 1;
-        
-            // for (uint8_t index = 0; index < usb_devices_connected; index++) {
-            //     buffer[1 + index ] = device_addresses[index];
-            //     used_buffer_size++;
-
-            // }
 
             break;
 
-        // case HCMD_GET_USB_DEV_DESC:
-        //     used_buffer_size += get_usb_dev_desc_handler(
-        //         &i2c_buffer[used_buffer_size],
-        //         DEFAULT_BUFFER_SIZE - used_buffer_size
-        //     );
-
-        //     // buffer[0] = MAX_USB_DEVICES_EVENT;
-        //     // buffer[1] = CFG_TUH_DEVICE_MAX;
-        //     // used_buffer_size = 2;
-
-        //     // tusb_desc_device_t *dev_desc;
-        //     // get_dev_desc_sync(hcmd_arg, &dev_desc);
-
-
-        //     break;
-
-        // case HCMD_GET_USB_CONFIG_DESC:
-        //     used_buffer_size += get_usb_config_desc_handler(
-        //         &i2c_buffer[used_buffer_size],
-        //         DEFAULT_BUFFER_SIZE - used_buffer_size
-        //     );
-
-        //     break;
 
         case HCMD_GET_MAX_USB_DEV:
             used_buffer_size += get_max_usb_dev_handler(
@@ -161,18 +129,6 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
                 &i2c_buffer[used_buffer_size],
                 DEFAULT_BUFFER_SIZE - used_buffer_size
             );
-
-            // struct usb_event *event = (struct usb_event *) poll_head_deque(event_deque);
-
-            // buffer[0] = event->event_type;
-
-            // memcpy(
-            //     &buffer[1],
-            //     event->event_data,
-            //     event->event_data_size
-            // );
-
-            // used_buffer_size = 1 + event->event_data_size;
 
             break;
 
