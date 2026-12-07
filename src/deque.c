@@ -5,6 +5,9 @@
 
 #include "deque.h"
 
+/**
+ * @return New deque pointer
+ */
 struct deque *new_deque(void) {
     return calloc(1, sizeof(struct deque));
 

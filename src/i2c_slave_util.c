@@ -102,6 +102,9 @@ static int poll_usb_event_handler(
 
 }
 
+/**
+ * Callback function for Pi Pico to use to respond to i2c slave requests
+ */
 static void read_from_slave_handler(i2c_inst_t *i2c) {
     i2c_buffer[0] = host_command;
     uint16_t used_buffer_size = 1;
