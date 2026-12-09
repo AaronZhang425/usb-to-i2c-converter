@@ -101,9 +101,10 @@ static int poll_usb_event_handler(
 ) {
 
 }
-
 /**
- * Callback function for Pi Pico to use to respond to i2c slave requests
+ * @brief Handles a master attempting to read data from the Pi Pico
+ * 
+ * @param[in] i2c The I2C bus hardware controller handling the communication
  */
 static void read_from_slave_handler(i2c_inst_t *i2c) {
     i2c_buffer[0] = host_command;
@@ -135,7 +136,6 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
 
             break;
 
-
         default:
             return;
         
@@ -145,13 +145,23 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
 
 }
 
+/**
+ * @brief Handles the I2C master writing data to the Pi Pico I2C slave
+ * 
+ * @param[in] i2c The I2C bus hardware controller handling the communication
+ */
 static void write_to_slave_handler(i2c_inst_t *i2c) {
     host_command = i2c_read_byte_raw(i2c);
     hcmd_arg = i2c_read_byte_raw(i2c);
 
 }
 
-
+/** 
+ * @brief Callback for Pi Pico to use to respond to an I2C master as a slave.
+ * 
+ * @param[in] i2c The I2C bus hardware controller
+ * @param[in] event The type of the communication the master is doing
+ */
 static void i2c_slave_handler(i2c_inst_t *i2c, i2c_slave_event_t event) {
     switch (event) {
         case I2C_SLAVE_RECEIVE:
@@ -171,6 +181,15 @@ static void i2c_slave_handler(i2c_inst_t *i2c, i2c_slave_event_t event) {
 
 }
 
+/**
+ * @brief Helper function to initilize I2C slave on the Pi Pico.
+ * 
+ * @param[in] i2c The I2C hardware controller bus
+ * @param[in] address The slave address to set the Pi Pico
+ * @param[in] baudrate The baudrate at which I2C will communicate 
+ * @param[in] sda_pin The GPIO pin number on the Pi Pico for the I2C data line
+ * @param[in] scl_pin The GPIO pin number on the Pi Pico for the I2C clock line
+ */
 void auto_init_i2c_slave(
     i2c_inst_t* i2c,
     uint8_t address,
