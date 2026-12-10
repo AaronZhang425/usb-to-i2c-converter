@@ -111,7 +111,7 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
     uint16_t used_buffer_size = 1;
 
     switch (host_command) {
-        case HCMD_NEW_I2C_HOST:
+        case HCMD_NEW_I2C_HOST: // A new host is attached and needs to init
             used_buffer_size += new_host_handler(
                 &i2c_buffer[used_buffer_size],
                 DEFAULT_BUFFER_SIZE - used_buffer_size
