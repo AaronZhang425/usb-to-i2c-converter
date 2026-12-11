@@ -35,13 +35,13 @@ int main(void) {
 
     // uint8_t buffer[256];
 
-    // auto_init_i2c_slave(
-    //     I2C_SLAVE_BUS,
-    //     I2C_SLAVE_ADDR,
-    //     BAUD_RATE,
-    //     SDA_SLAVE_GPIO_PIN,
-    //     SCL_SLAVE_GPIO_PIN
-    // );
+    auto_init_i2c_slave(
+        I2C_SLAVE_BUS,
+        I2C_SLAVE_ADDR,
+        BAUD_RATE,
+        SDA_SLAVE_GPIO_PIN,
+        SCL_SLAVE_GPIO_PIN
+    );
 
     // i2c_read_blocking(
     //     I2C_MASTER_BUS,
