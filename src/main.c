@@ -33,8 +33,6 @@ int main(void) {
     pi_pico_init();
     usb_hosting_init();
 
-    // uint8_t buffer[256];
-
     auto_init_i2c_slave(
         I2C_SLAVE_BUS,
         I2C_SLAVE_ADDR,
@@ -42,14 +40,6 @@ int main(void) {
         SDA_SLAVE_GPIO_PIN,
         SCL_SLAVE_GPIO_PIN
     );
-
-    // i2c_read_blocking(
-    //     I2C_MASTER_BUS,
-    //     I2C_SLAVE_ADDR,
-    //     &(buffer[0]),
-    //     32,
-    //     false
-    // );
 
     while (true) {
         tuh_task();
