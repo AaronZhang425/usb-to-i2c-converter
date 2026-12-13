@@ -121,7 +121,7 @@ void tuh_hid_report_received_cb(
 ) {
 
     switch (tuh_hid_interface_protocol(dev_addr, instance)) {
-        case HID_ITF_PROTOCOL_KEYBOARD:
+        case HID_ITF_PROTOCOL_KEYBOARD: // Handles keyboard
             keyboard_handler(
                 dev_addr,
                 instance,
@@ -131,7 +131,7 @@ void tuh_hid_report_received_cb(
 
             break;
         
-        case HID_ITF_PROTOCOL_MOUSE:
+        case HID_ITF_PROTOCOL_MOUSE: // Handles mouse
             mouse_handler(
                 dev_addr,
                 instance,
@@ -149,7 +149,7 @@ void tuh_hid_report_received_cb(
 
     }
 
-
+    // Get another report after processing this report
     if (!tuh_hid_receive_report(dev_addr, instance)) {
         printf("Cannot recieve report");
     }
