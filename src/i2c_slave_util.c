@@ -53,6 +53,7 @@ static int new_host_handler(
     // The number of bytes written will match the number of addresses written
     uint8_t bytes_written = 0;
 
+    // Copy device addresses to the buffer
     for (
         uint8_t index = 0;
         (
@@ -141,6 +142,7 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
         
     }
 
+    // send buffer
     i2c_write_raw_blocking(i2c, i2c_buffer, used_buffer_size);
 
 }
