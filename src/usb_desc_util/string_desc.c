@@ -142,7 +142,19 @@ int get_str_desc_async(
 
 }
 
-int get_str_desc_sync(uint8_t dev_addr) {
+int get_str_desc_sync(
+    uint8_t dev_addr,
+    uint8_t string_index,
+    uint16_t lang_id,
+    uint8_t **buffer
+) {
+    if (!buffer) {
+        return -1;
+
+    }
+
+    uint8_t initial_request[2];
+
     return 0;
 
 }
