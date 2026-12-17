@@ -7,4 +7,13 @@
 #define USB_INTERFACE_DESC_TYPE 0x04
 #define USB_ENDPOINT_DESC_TYPE 0x05
 
+int control_transfer(
+    uint8_t dev_addr,
+    uint8_t bRequest,
+    uint8_t wValue,
+    uint16_t wIndex, 
+    uint16_t length,
+    void (*callback)(tuh_xfer_t *xfer)
+);
+
 #endif
