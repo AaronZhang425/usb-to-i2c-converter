@@ -12,6 +12,7 @@ int control_transfer(
     uint16_t length,
     void (*callback)(tuh_xfer_t *xfer)
 ) {
+    // Contains both the buffer and the control request setup and the transfer
     uint8_t *buffer_and_metadata = calloc(
         1,
         length + sizeof(tusb_control_request_t) + sizeof(tuh_xfer_t)
@@ -48,6 +49,8 @@ int control_transfer(
         + sizeof(tuh_xfer_t)
     );
 
+    // Set user_data to the original pointer to all the allocated data to 
+    // ensure easy clean up later
     xfer_request->complete_cb = callback;
     xfer_request->user_data = buffer_and_metadata;
 
