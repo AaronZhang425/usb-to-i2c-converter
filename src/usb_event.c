@@ -4,7 +4,14 @@
 
 #include "usb_event.h"
 
-struct usb_event *new_event_cpy(
+/**
+ * Allocate a new event by copying the data passed
+ * 
+ * @param[in] event_data_type The data type of the event
+ * @param[in] data_ptr Pointer to the data to copy into the heap
+ * @param[in] event_data_size Size of the data to copy into the heap
+ */
+struct usb_event *new_event_cpy_data(
     const uint8_t event_data_type,
     const void *data_ptr,
     const size_t event_data_size
