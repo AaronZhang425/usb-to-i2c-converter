@@ -16,6 +16,7 @@ struct usb_event *new_event_cpy_data(
     const void *data_ptr,
     const size_t event_data_size
 ) {
+    // Allocate the event
     struct usb_event *new_event = calloc(1, sizeof(struct usb_event));
 
     if (!new_event) {
@@ -23,6 +24,7 @@ struct usb_event *new_event_cpy_data(
 
     }
 
+    // Allocate the data
     void *data_copy = calloc(1, event_data_size);
 
     if (!data_copy) {
@@ -31,8 +33,10 @@ struct usb_event *new_event_cpy_data(
 
     }
 
+    // Copy the data
     memcpy(data_copy, data_ptr, event_data_size);
 
+    // Assign event data pointer to the data copy
     new_event->event_data = data_copy;
     new_event->event_data_size = event_data_size;
     new_event->event_type = event_data_type;
@@ -42,7 +46,9 @@ struct usb_event *new_event_cpy_data(
 }
 
 void destroy_usb_event(struct usb_event *event) {
+    // Free the data copy
     free(event->event_data);
+    // Free the event
     free(event);
 
 }
