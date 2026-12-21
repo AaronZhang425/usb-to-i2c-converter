@@ -19,6 +19,7 @@ void destroy_deque(struct deque *list) {
 
     }
 
+    // If there is no head, simply free the list. Otherwise, do it at the end
     if (!list->head) {
         free(list);
         return;
@@ -52,7 +53,7 @@ int add_to_head_cpy_deque(
 
     }
 
-#ifdef DEQUE_SIZE_LIMIT
+#ifdef DEQUE_SIZE_LIMIT // Limit the deque size so heap does not run out
     if (list->size == DEQUE_SIZE_LIMIT) {
         return -1;
 
@@ -166,7 +167,7 @@ int add_to_tail_cpy_deque(
 
     }
 
-#ifdef DEQUE_SIZE_LIMIT
+#ifdef DEQUE_SIZE_LIMIT // Limit deque size so heap does not run out
     if (list->size == DEQUE_SIZE_LIMIT) {
     return -1;
 
