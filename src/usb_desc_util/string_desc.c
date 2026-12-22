@@ -15,8 +15,8 @@
  * WARING: THE WHEN THE ADDRESS OF A POINTER IN THE STACK IS PASSED TO THE 
  * ASNYC FUNCTIONS, IT MAY NOT EXIST WHEN IT IS WRITTEN TO
  * 
- * TODO: FIX UNREACHABLE MEMORY ISSUES
- * 
+ * TODO: FIX UNREACHABLE MEMORY ISSUES.
+ * TODO: ALSO CHECK POINTER ARITHMETIC AND COPYING
  * 
  * 
  * 
@@ -42,10 +42,9 @@ static void get_full_string_desc_from_header(tuh_xfer_t *xfer) {
 
     }
 
-    void (*callback)(tuh_xfer_t) = (
-        string_header_buffer
-        - sizeof(void *(tuh_xfer_t))
-    );
+    void (*callback)(tuh_xfer_t *);
+
+    memcpy(&callback, string_header_buffer - sizeof(callback), sizeof(callback));
 
     if (!callback) {
         printf("Callback must be non-null");
@@ -83,7 +82,7 @@ static void get_full_string_desc_from_header(tuh_xfer_t *xfer) {
 
     }
 
-    free(xfer->user_data);
+    free((void *) xfer->user_data);
 
 }
 
@@ -115,8 +114,20 @@ int get_str_desc_async(
     }
 
     string_desc_header_meta_data_tuple[0] = string_index;
-    string_desc_header_meta_data_tuple[sizeof(string_index)] = lang_id;
-    string_desc_header_meta_data_tuple[sizeof(string_index) + sizeof(lang_id)] = callback;
+    // string_desc_header_meta_data_tuple[sizeof(string_index)] = lang_id;
+    memcpy(
+        string_desc_header_meta_data_tuple+ sizeof(string_index),
+        &lang_id,
+        sizeof(lang_id)
+    );
+    
+    memcpy(
+        string_desc_header_meta_data_tuple + sizeof(string_index) + sizeof(lang_id),
+        &lang_id,
+        sizeof(lang_id)
+    );
+
+    // string_desc_header_meta_data_tuple[sizeof(string_index) + sizeof(lang_id)] = callback;
 
     if (
         !tuh_descriptor_get_string(

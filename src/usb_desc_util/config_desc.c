@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <pico/stdlib.h>
 #include <tusb.h>
+#include <string.h>
 
 #include "usb_desc_util/config_desc.h"
 
@@ -10,7 +11,7 @@
  * ASNYC FUNCTIONS, IT MAY NOT EXIST WHEN IT IS WRITTEN TO
  * 
  * TODO: DOUBLE CHECK FIXES (MAYBE PATCHED)
- * 
+ * TODO: ALSO CHECK POINTER ARITHMETIC AND COPYING
  * 
  */
 
@@ -89,7 +90,13 @@ static void get_full_config_desc_block_from_header_cb(tuh_xfer_t *xfer) {
     }
     
     uint8_t get_config_index = *(xfer->buffer - sizeof(void *(tuh_xfer_t)) - 1);
-    void (*callback)(tuh_xfer_t) = *(xfer->buffer - sizeof(void *(tuh_xfer_t))); 
+    // void (*callback)(tuh_xfer_t) = (void (*)(tuh_xfer_t)) *(
+    //     (uintptr_t) (xfer->buffer - sizeof(void (*)(tuh_xfer_t)))
+    // ); 
+
+    // void (*callback)(tuh_xfer_t) = (void (*)(tuh_xfer_t)) *(xfer->buffer - sizeof(void (*)(tuh_xfer_t)));
+    void (*callback)(tuh_xfer_t *);
+    memcpy(&callback, xfer->buffer - sizeof(callback), sizeof(callback));
 
     uint8_t *full_config_buffer = (
         calloc(1, ((tusb_desc_configuration_t *) xfer->buffer)->wTotalLength)
@@ -109,7 +116,7 @@ static void get_full_config_desc_block_from_header_cb(tuh_xfer_t *xfer) {
 
     }  
 
-    free(xfer->user_data);
+    free((void *) xfer->user_data);
 
 }
 
@@ -136,7 +143,12 @@ int get_full_config_desc_block_async(
     }
 
     config_desc_buf_and_meta_data[0] = get_config_index;
-    config_desc_buf_and_meta_data[1] = callback;
+    // config_desc_buf_and_meta_data[sizeof(get_config_index)] = (uint8_t) callback;
+    memcpy(
+        config_desc_buf_and_meta_data + sizeof(get_config_index),
+        &callback,
+        sizeof(callback)
+    );
 
     // The buffer for the actual descriptor header is not at index 0
     if (

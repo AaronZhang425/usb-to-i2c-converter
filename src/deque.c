@@ -29,12 +29,13 @@ void destroy_deque(struct deque *list) {
     struct deque_node *current = list->head;
     struct deque_node *prev = NULL;
 
+    // Loop down each node and free the node data and the node
     while (current) {
         prev = current;
         current = current->next;
 
-        free(prev);
         free(prev->data);
+        free(prev);
 
     }
 
@@ -219,7 +220,7 @@ int add_to_tail_no_cpy_deque(struct deque *list, void *data) {
 
     }
 
-#ifdef DEQUE_SIZE_LIMIT
+#ifdef DEQUE_SIZE_LIMIT // Limit deque size to not overflow the heap
     if (list->size == DEQUE_SIZE_LIMIT) {
         return -1;
 

@@ -4,6 +4,10 @@
 
 #include "usb_desc_util/usb_transfer.h"
 
+/**
+ * TODO: ALSO CHECK POINTER ARITHMETIC AND COPYING
+ */
+
 int control_transfer(
     uint8_t dev_addr,
     uint8_t bRequest,
@@ -36,9 +40,9 @@ int control_transfer(
     request_setup->wIndex = wIndex;
     request_setup->wLength = length;
 
-    tuh_xfer_t *xfer_request = (
-        buffer_and_metadata + sizeof(tusb_control_request_t)
-    ); 
+    tuh_xfer_t *xfer_request; 
+    memcpy(&xfer_request, buffer_and_metadata + sizeof(tusb_control_request_t), sizeof(tuh_xfer_t *));
+
 
     xfer_request->daddr = dev_addr;
     xfer_request->ep_addr = 0;
@@ -52,7 +56,7 @@ int control_transfer(
     // Set user_data to the original pointer to all the allocated data to 
     // ensure easy clean up later
     xfer_request->complete_cb = callback;
-    xfer_request->user_data = buffer_and_metadata;
+    xfer_request->user_data = (uintptr_t) buffer_and_metadata;
 
     tuh_control_xfer(xfer_request);
 

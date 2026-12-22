@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "usb_event.h"
+#include "bridge_event.h"
 
 /**
  * Allocate a new event by copying the data passed
@@ -11,13 +11,13 @@
  * @param[in] data_ptr Pointer to the data to copy into the heap
  * @param[in] event_data_size Size of the data to copy into the heap
  */
-struct usb_event *new_event_cpy_data(
+struct bridge_event *new_event_cpy_data(
     const uint8_t event_data_type,
     const void *data_ptr,
     const size_t event_data_size
 ) {
     // Allocate the event
-    struct usb_event *new_event = calloc(1, sizeof(struct usb_event));
+    struct bridge_event *new_event = calloc(1, sizeof(struct bridge_event));
 
     if (!new_event) {
         return NULL;
@@ -45,7 +45,7 @@ struct usb_event *new_event_cpy_data(
 
 }
 
-void destroy_usb_event(struct usb_event *event) {
+void destroy_usb_event(struct bridge_event *event) {
     // Free the data copy
     free(event->event_data);
     // Free the event

@@ -40,8 +40,7 @@ add_executable(usb_to_i2c
         src/i2c_slave_util.c
         src/usb_hosting.c
         src/deque.c
-        src/usb_event.c
-        # src/usb_descriptor_util.c
+        src/bridge_event.c
         src/usb_desc_util/device_desc.c
         src/usb_desc_util/config_desc.c
         src/usb_desc_util/string_desc.c
