@@ -120,6 +120,14 @@ static void get_full_config_desc_block_from_header_cb(tuh_xfer_t *xfer) {
 
 }
 
+/**
+ * Get the full configuration descriptor block asynchronously
+ * 
+ * @param[in] dev_addr Device address of the device to get descriptor from
+ * @param[in] get_config_index The configuration index
+ * @param[in] callback The functino to handle the full configuration async 
+ * @return Success status
+ */
 int get_full_config_desc_block_async(
     uint8_t dev_addr,
     uint8_t get_config_index,
