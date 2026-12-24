@@ -10,7 +10,6 @@
  * 
  */
 
-
 // Frees a device descriptor
 void destroy_dev_desc(tusb_desc_device_t *dev_desc) {
     free(dev_desc);

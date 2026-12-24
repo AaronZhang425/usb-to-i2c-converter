@@ -95,6 +95,7 @@ static void get_full_config_desc_block_from_header_cb(tuh_xfer_t *xfer) {
     // ); 
 
     // void (*callback)(tuh_xfer_t) = (void (*)(tuh_xfer_t)) *(xfer->buffer - sizeof(void (*)(tuh_xfer_t)));
+    // void (*callback)(tuh_xfer_t *) = *((void (*)(tuh_xfer_t *)) (xfer->buffer - sizeof(callback)));
     void (*callback)(tuh_xfer_t *);
     memcpy(&callback, xfer->buffer - sizeof(callback), sizeof(callback));
 
@@ -151,12 +152,12 @@ int get_full_config_desc_block_async(
     }
 
     config_desc_buf_and_meta_data[0] = get_config_index;
-    // config_desc_buf_and_meta_data[sizeof(get_config_index)] = (uint8_t) callback;
-    memcpy(
-        config_desc_buf_and_meta_data + sizeof(get_config_index),
-        &callback,
-        sizeof(callback)
-    );
+    config_desc_buf_and_meta_data[sizeof(get_config_index)] = (uintptr_t) callback;
+    // memcpy(
+    //     config_desc_buf_and_meta_data + sizeof(get_config_index),
+    //     &callback,
+    //     sizeof(callback)
+    // );
 
     // The buffer for the actual descriptor header is not at index 0
     if (
@@ -182,6 +183,14 @@ int get_full_config_desc_block_async(
 
 }
 
+/**
+ * Get the configuration descriptor header synchronously 
+ * 
+ * @param[in] dev_addr The addresss of the device to get the descriptor
+ * @param[in] config_desc_buffer Pointer to the buffer to write to
+ * @param[in] get_config_index The GET_DESCRIPTOR command argument
+ * @return The success status
+ */
 int get_config_desc_header_sync(
     uint8_t dev_addr,
     tusb_desc_configuration_t **config_desc_buffer,
