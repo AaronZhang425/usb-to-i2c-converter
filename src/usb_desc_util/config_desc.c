@@ -90,12 +90,7 @@ static void get_full_config_desc_block_from_header_cb(tuh_xfer_t *xfer) {
     }
     
     uint8_t get_config_index = *(xfer->buffer - sizeof(void *(tuh_xfer_t)) - 1);
-    // void (*callback)(tuh_xfer_t) = (void (*)(tuh_xfer_t)) *(
-    //     (uintptr_t) (xfer->buffer - sizeof(void (*)(tuh_xfer_t)))
-    // ); 
 
-    // void (*callback)(tuh_xfer_t) = (void (*)(tuh_xfer_t)) *(xfer->buffer - sizeof(void (*)(tuh_xfer_t)));
-    // void (*callback)(tuh_xfer_t *) = *((void (*)(tuh_xfer_t *)) (xfer->buffer - sizeof(callback)));
     void (*callback)(tuh_xfer_t *);
     memcpy(&callback, xfer->buffer - sizeof(callback), sizeof(callback));
 
@@ -152,12 +147,11 @@ int get_full_config_desc_block_async(
     }
 
     config_desc_buf_and_meta_data[0] = get_config_index;
-    config_desc_buf_and_meta_data[sizeof(get_config_index)] = (uintptr_t) callback;
-    // memcpy(
-    //     config_desc_buf_and_meta_data + sizeof(get_config_index),
-    //     &callback,
-    //     sizeof(callback)
-    // );
+    memcpy(
+        config_desc_buf_and_meta_data + sizeof(get_config_index),
+        &callback,
+        sizeof(callback)
+    );
 
     // The buffer for the actual descriptor header is not at index 0
     if (
