@@ -36,7 +36,7 @@
 #include "tusb_config.h"
 #include "usb_hosting.h"
 #include "deque.h"
-#include "bridge_event.h"
+#include "bridging_event.h"
 
 // Represents the command from the host
 uint8_t host_command;

@@ -15,8 +15,6 @@
  * 
  */
 
-
-
 void destroy_config_desc(tusb_desc_configuration_t *config_desc) {
     free(config_desc);
 
