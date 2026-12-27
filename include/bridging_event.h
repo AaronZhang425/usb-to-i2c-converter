@@ -18,7 +18,10 @@ EVENTS ORIGINATING FROM BRIDGE
 
 ***********************************/
 
-
+// Empty for now
+#define INIT_NEW_HOST 0
+#define GET_MAX_USB_DEV 1
+#define POLL_EVENT_DEQUE 2
 
 /***********************************
 
@@ -29,9 +32,10 @@ EVENTS ORIGINATING FROM DEVICES
 // Will resort these later
 #define NEW_USB_ADDR 0
 #define USB_ADDR_RELEASE_EVENT 1
-#define MAX_USB_DEVICES_EVENT 2
-#define USB_MOUSE_EVENT 3
+// #define MAX_USB_DEVICES_EVENT 2
+// #define USB_MOUSE_EVENT 3
 
+// TODO: Include actual type and event origin
 struct bridging_event {
     size_t event_data_size;
     void* event_data;

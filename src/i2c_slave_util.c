@@ -112,30 +112,30 @@ static void read_from_slave_handler(i2c_inst_t *i2c) {
     uint16_t used_buffer_size = 1;
 
     switch (host_command) {
-        case HCMD_NEW_I2C_HOST: // A new host is attached and needs to init
-            used_buffer_size += new_host_handler(
-                &i2c_buffer[used_buffer_size],
-                DEFAULT_BUFFER_SIZE - used_buffer_size
-            );
+        // case HCMD_NEW_I2C_HOST: // A new host is attached and needs to init
+        //     used_buffer_size += new_host_handler(
+        //         &i2c_buffer[used_buffer_size],
+        //         DEFAULT_BUFFER_SIZE - used_buffer_size
+        //     );
 
-            break;
+        //     break;
 
 
-        case HCMD_GET_MAX_USB_DEV:
-            used_buffer_size += get_max_usb_dev_handler(
-                &i2c_buffer[used_buffer_size],
-                DEFAULT_BUFFER_SIZE - used_buffer_size
-            );
+        // case HCMD_GET_MAX_USB_DEV:
+        //     used_buffer_size += get_max_usb_dev_handler(
+        //         &i2c_buffer[used_buffer_size],
+        //         DEFAULT_BUFFER_SIZE - used_buffer_size
+        //     );
 
-            break;
+        //     break;
 
-        case HCMD_POLL_EVENTS:
-            used_buffer_size += poll_usb_event_handler(
-                &i2c_buffer[used_buffer_size],
-                DEFAULT_BUFFER_SIZE - used_buffer_size
-            );
+        // case HCMD_POLL_EVENTS:
+        //     used_buffer_size += poll_usb_event_handler(
+        //         &i2c_buffer[used_buffer_size],
+        //         DEFAULT_BUFFER_SIZE - used_buffer_size
+        //     );
 
-            break;
+        //     break;
 
         default:
             return;
