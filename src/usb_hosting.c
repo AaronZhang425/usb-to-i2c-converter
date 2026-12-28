@@ -67,14 +67,14 @@ void tuh_mount_cb(uint8_t dev_addr) {
     // Subtract 1 so that index 0 is also used
     device_addresses[dev_addr - 1] = dev_addr;
 
-    struct bridging_event *new_usb_device = new_event_cpy_data(
-        NEW_USB_ADDR,
-        &dev_addr,
-        1 // The device address is 1 byte long
-    );
+    // struct bridging_event *new_usb_device = new_event_cpy_data(
+    //     NEW_USB_ADDR,
+    //     &dev_addr,
+    //     1 // The device address is 1 byte long
+    // );
 
     // Add the event to the head of the deque to be processed immediately
-    add_to_head_no_cpy_deque(event_deque, &new_usb_device);
+    // add_to_head_no_cpy_deque(event_deque, &new_usb_device);
 
     // Increment the number of devices connected
     num_usb_connected++;
@@ -85,15 +85,16 @@ void tuh_unmount_cb(uint8_t dev_addr) {
     device_addresses[dev_addr - 1] = 0;
 
     // Allocate some memory for the event
-    struct bridging_event *release_addr_event = new_event_cpy_data(
-        USB_ADDR_RELEASE_EVENT,
-        &dev_addr,
-        1 // Device addresses are a single byte    
-    );
+    // struct bridging_event *release_addr_event = new_event_cpy_data(
+    //     USB_ADDR_RELEASE_EVENT,
+    //     USB_ADDR_RELEASE_EVENT
+    //     &dev_addr,
+    //     1 // Device addresses are a single byte    
+    // );
 
     // If a device disconnects, handling the event is not as urgent as when 
     // a device connects. Place the event at the end of the deque
-    add_to_tail_no_cpy_deque(event_deque, release_addr_event);
+    // add_to_tail_no_cpy_deque(event_deque, release_addr_event);
 
     num_usb_connected--;
 

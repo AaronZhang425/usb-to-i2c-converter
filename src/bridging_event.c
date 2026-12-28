@@ -12,7 +12,8 @@
  * @param[in] event_data_size Size of the data to copy into the heap
  */
 struct bridging_event *new_event_cpy_data(
-    const uint8_t event_data_type,
+    const enum bridging_event_type event_type,
+    const event_code_t event_code,
     const void *data_ptr,
     const size_t event_data_size
 ) {
@@ -37,9 +38,10 @@ struct bridging_event *new_event_cpy_data(
     memcpy(data_copy, data_ptr, event_data_size);
 
     // Assign event data pointer to the data copy
-    new_event->event_data = data_copy;
-    new_event->event_data_size = event_data_size;
-    new_event->event_type = event_data_type;
+    // new_event->event_data = data_copy;
+    // new_event->event_data_size = event_data_size;
+    // new_event->event_type = bridging_event_type;
+    // new_event->event_code = event_code;
 
     return new_event;
 
