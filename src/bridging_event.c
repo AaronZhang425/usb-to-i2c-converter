@@ -13,7 +13,7 @@
  */
 struct bridging_event *new_event_cpy_data(
     const enum bridging_event_type event_type,
-    const event_code_t event_code,
+    const enum event_code event_code,
     const void *data_ptr,
     const size_t event_data_size
 ) {
