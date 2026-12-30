@@ -2,8 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "bridging_event.h"
 #include "bridging_event_defs.h"
+#include "bridging_event.h"
 
 /**
  * Allocate a new event by copying the data passed

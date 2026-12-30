@@ -1,6 +1,6 @@
 /**
  * @file bridging_event.h
- * 
+ * @brief Lorem ipsum dolorem sit amet
  */
 
 #ifndef BRIDING_EVENT_H
