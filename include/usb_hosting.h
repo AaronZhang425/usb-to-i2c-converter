@@ -1,3 +1,8 @@
+/**
+ * @file usb_hosting.h
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #ifndef USB_HOSTING_H
 #define USB_HOSTING_H
 

@@ -1,3 +1,8 @@
+/**
+ * @file deque.c
+ * @brief Lorem ipsum dolrem sit amet
+ */
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>

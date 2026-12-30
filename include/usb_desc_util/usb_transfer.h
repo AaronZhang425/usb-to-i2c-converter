@@ -1,3 +1,8 @@
+/**
+ * @file usb_transfer.h
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #ifndef USB_TRANSFER_H
 #define USB_TRANSFER_H
 

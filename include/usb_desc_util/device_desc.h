@@ -1,3 +1,8 @@
+/**
+ * @file device_desc.h
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #ifndef DEVICE_DESC_H
 #define DEVICE_DESC_H
 

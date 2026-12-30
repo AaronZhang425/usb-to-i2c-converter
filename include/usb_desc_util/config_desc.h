@@ -1,3 +1,8 @@
+/**
+ * @file config_desc.h
+ * @brief Lorem ipsum dolrem sit amet
+ */
+
 #ifndef CONFIG_DESC_H
 #define CONFIG_DESC_H
 

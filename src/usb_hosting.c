@@ -1,3 +1,8 @@
+/**
+ * @file usb_hosting.c
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #include <stdlib.h>
 #include <pico/stdlib.h>
 #include <tusb.h>

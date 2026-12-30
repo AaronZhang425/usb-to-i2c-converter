@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 #include "bridging_event.h"
+#include "bridging_event_defs.h"
 
 /**
  * Allocate a new event by copying the data passed
@@ -38,16 +39,16 @@ struct bridging_event *new_event_cpy_data(
     memcpy(data_copy, data_ptr, event_data_size);
 
     // Assign event data pointer to the data copy
-    // new_event->event_data = data_copy;
-    // new_event->event_data_size = event_data_size;
-    // new_event->event_type = bridging_event_type;
-    // new_event->event_code = event_code;
+    new_event->event_data = data_copy;
+    new_event->event_data_size = event_data_size;
+    new_event->event_type = event_type;
+    new_event->event_code = event_code;
 
     return new_event;
 
 }
 
-void destroy_usb_event(struct bridging_event *event) {
+void destroy_event(struct bridging_event *event) {
     // Free the data copy
     free(event->event_data);
     // Free the event

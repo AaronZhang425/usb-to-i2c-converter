@@ -1,3 +1,8 @@
+/**
+ * @file i2c_slave_util.h
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #ifndef CUSTOM_I2C_SLAVE_H
 #define CUSTOM_I2C_SLAVE_H
 

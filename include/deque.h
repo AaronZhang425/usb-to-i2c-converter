@@ -1,3 +1,8 @@
+/**
+ * @file deque.h
+ * @brief Lorem ipusm dolrem sit amet
+ */
+
 #ifndef DEQUE_H
 #define DEQUE_H
 

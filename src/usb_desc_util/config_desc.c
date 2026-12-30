@@ -1,3 +1,8 @@
+/**
+ * @file config_desc.c
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #include <stdlib.h>
 #include <pico/stdlib.h>
 #include <tusb.h>

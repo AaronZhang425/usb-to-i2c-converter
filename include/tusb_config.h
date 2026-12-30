@@ -1,3 +1,8 @@
+/**
+ * @file tusb_config.h
+ * @brief Lorem ipsum dolorem sit amet
+ */
+
 #ifndef TUSB_CONFIG_H
 #define TUSB_CONFIG_H
 
